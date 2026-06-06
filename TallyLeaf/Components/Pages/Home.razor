@@ -1,0 +1,56 @@
+@page "/"
+
+<PageTitle>Click Counter</PageTitle>
+
+<section class="counter-card" aria-label="Click counter">
+    <div class="intro-area">
+        <div class="card-mark">
+            <span class="mark-dot"></span>
+            <span>CLICK COUNTER</span>
+        </div>
+
+        <header class="card-header">
+            <h1>Tap, count, repeat.</h1>
+            <p>Keep track of every click in one place.</p>
+        </header>
+
+        <button class="add-button" @onclick="AddClick">
+            <span class="plus">+</span>
+            Add a click
+        </button>
+    </div>
+
+    <div class="counter-area">
+        <div class="count-display" aria-live="polite">
+            <span class="number">@count</span>
+            <span class="caption">clicks recorded</span>
+        </div>
+
+        <div class="edit-area">
+            <div class="input-group">
+                <label for="manualCount">Set your total</label>
+                <input id="manualCount"
+                       type="number"
+                       min="0"
+                       @bind="count"
+                       @bind:event="oninput" />
+            </div>
+
+            <button class="reset-button" @onclick="ClearCount">Reset</button>
+        </div>
+    </div>
+</section>
+
+@code {
+    private int count;
+
+    private void AddClick()
+    {
+        count++;
+    }
+
+    private void ClearCount()
+    {
+        count = 0;
+    }
+}

@@ -1,0 +1,310 @@
+:root {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2947;
+    background: #fbf8ff;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    background:
+        radial-gradient(circle at 12% 18%, #ffe6da 0, transparent 31%),
+        radial-gradient(circle at 88% 82%, #e0e7ff 0, transparent 31%),
+        #fbf9ff;
+}
+
+button, input {
+    font: inherit;
+}
+
+.page-frame {
+    min-height: 100vh;
+    padding: 2rem 1.2rem;
+    display: grid;
+    place-items: center;
+}
+
+.counter-card {
+    position: relative;
+    width: min(735px, 100%);
+    min-height: 470px;
+    padding: 2.55rem;
+    display: grid;
+    grid-template-columns: .92fr 1.08fr;
+    gap: 2.15rem;
+    align-items: stretch;
+    border-radius: 35px;
+    background: #ffffff;
+    border: 1px solid #eee9f5;
+    box-shadow: 0 32px 72px rgba(38, 33, 72, .14);
+    overflow: hidden;
+}
+
+.counter-card::before {
+    content: "";
+    position: absolute;
+    top: -85px;
+    right: -60px;
+    width: 215px;
+    height: 215px;
+    border-radius: 50%;
+    background: #fff0e9;
+}
+
+.counter-card::after {
+    content: "";
+    position: absolute;
+    bottom: -82px;
+    left: -75px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: #f2f3ff;
+}
+
+.intro-area,
+.counter-area {
+    position: relative;
+    z-index: 1;
+}
+
+.intro-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-mark {
+    width: max-content;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .46rem .9rem;
+    border-radius: 999px;
+    color: #736d88;
+    background: #f7f3fb;
+    font-size: .75rem;
+    font-weight: 750;
+    letter-spacing: .1em;
+}
+
+.mark-dot {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ef8869;
+}
+
+.card-header h1 {
+    margin: 1.45rem 0 .55rem;
+    font-size: clamp(2.1rem, 5vw, 2.7rem);
+    letter-spacing: -.068em;
+    line-height: 1.05;
+    color: #232b4a;
+}
+
+.card-header p {
+    max-width: 235px;
+    margin: 0;
+    font-size: .98rem;
+    line-height: 1.55;
+    color: #77738a;
+}
+
+.add-button {
+    width: 100%;
+    height: 63px;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .62rem;
+    border: 0;
+    border-radius: 18px;
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ed8063, #f2a067);
+    cursor: pointer;
+    box-shadow: 0 13px 24px rgba(238, 132, 103, .31);
+    transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.plus {
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    line-height: 1;
+    background: rgba(255,255,255,.24);
+}
+
+.add-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 28px rgba(238, 132, 103, .39);
+}
+
+.add-button:active {
+    transform: translateY(0);
+}
+
+.counter-area {
+    padding: .75rem;
+    border-radius: 25px;
+    background: #faf9fd;
+    border: 1px solid #f1edf7;
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+}
+
+.count-display {
+    flex: 1;
+    min-height: 260px;
+    border-radius: 21px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #ffffff, #f6f6fe);
+    border: 1px solid #f0edf7;
+}
+
+.number {
+    display: block;
+    font-size: 6rem;
+    font-weight: 760;
+    letter-spacing: -.085em;
+    line-height: 1;
+    color: #2b3455;
+}
+
+.caption {
+    display: block;
+    margin-top: .52rem;
+    color: #79748e;
+    font-size: .98rem;
+}
+
+.edit-area {
+    padding: .65rem;
+    display: flex;
+    align-items: end;
+    gap: .62rem;
+}
+
+.input-group {
+    flex: 1;
+}
+
+.input-group label {
+    display: block;
+    margin: 0 0 .48rem .1rem;
+    color: #716d86;
+    font-size: .87rem;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    height: 51px;
+    padding: 0 .95rem;
+    border: 1px solid #e1ddea;
+    border-radius: 13px;
+    color: #252d4d;
+    background: #fff;
+    outline: none;
+    transition: border-color .14s ease, box-shadow .14s ease;
+}
+
+.input-group input:focus {
+    border-color: #ed896d;
+    box-shadow: 0 0 0 4px rgba(238, 132, 103, .14);
+}
+
+.reset-button {
+    height: 51px;
+    padding: 0 1.05rem;
+    border: 1px solid #e3dfeb;
+    border-radius: 13px;
+    background: #fff;
+    color: #625e76;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .14s ease, border-color .14s ease;
+}
+
+.reset-button:hover {
+    background: #f4f1f9;
+    border-color: #d8d2e2;
+}
+
+.error-page p {
+    color: #625f78;
+}
+
+.back-link {
+    color: #ee8467;
+    font-weight: 700;
+}
+
+#blazor-error-ui {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: none;
+    padding: .9rem 1.1rem;
+    color: #302c48;
+    background: #fff3dd;
+    box-shadow: 0 -2px 9px rgba(0,0,0,.1);
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    float: right;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .counter-card {
+        width: min(500px, 100%);
+        min-height: unset;
+        padding: 1.65rem 1.35rem 1.45rem;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        border-radius: 28px;
+    }
+
+    .card-header h1 {
+        margin: 1.25rem 0 .45rem;
+    }
+
+    .card-header p {
+        max-width: none;
+        margin-bottom: 1.2rem;
+    }
+
+    .add-button {
+        margin-top: 0;
+    }
+
+    .counter-area {
+        padding: .72rem;
+    }
+
+    .count-display {
+        min-height: 165px;
+    }
+
+    .number {
+        font-size: 4.45rem;
+    }
+}
